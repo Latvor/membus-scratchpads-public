@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "domain_vocabulary": [
+    "scratchpad",
+    "holder",
+    "closure_witness",
+    "pin",
+    "unpin",
+    "reconcile",
+    "alias",
+    "cas_blob",
+    "membus",
+    "retention",
+    "footprint",
+    "watermark",
+    "reclamation",
+    "lease",
+    "orphan"
+  ],
+  "cohesive_data_globs": [],
+  "flat_dispatcher_globs": [],
+  "test_globs": [
+    "tests/**"
+  ],
+  "ignore_globs": [],
+  "layers": [
+    {
+      "name": "cli",
+      "globs": ["src/main.rs"]
+    },
+    {
+      "name": "core",
+      "globs": ["src/lib.rs"]
+    },
+    {
+      "name": "resident",
+      "globs": [
+        "src/v2_resident.rs",
+        "src/run_artifacts.rs",
+        "src/run_artifacts/*.rs",
+        "src/disk_telemetry.rs",
+        "src/scratch_gc.rs",
+        "src/watermark_policy.rs"
+      ]
+    },
+    {
+      "name": "verification",
+      "globs": ["tools/verify.py"]
+    }
+  ],
+  "allowed_edges": [
+    { "from": "cli", "to": "core" },
+    { "from": "cli", "to": "resident" },
+    { "from": "core", "to": "resident" }
+  ],
+  "forbidden_bypasses": [
+    { "from": "resident", "to": "cli" },
+    { "from": "resident", "to": "core" },
+    { "from": "core", "to": "cli" }
+  ],
+  "budgets": {
+    "max_hotspot_score": 265.0,
+    "max_prod_fn_loc": 450,
+    "max_blanket_suppressions": 0,
+    "max_scc_count": 0,
+    "max_bypass_count": 0,
+    "max_smeared_write_count": 0,
+    "max_phantom_coupling_count": 1
+  }
+}

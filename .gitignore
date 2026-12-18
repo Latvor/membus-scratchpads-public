@@ -1,0 +1,6 @@
+/target/
+/var/
+/state/
+/captures/
+/benchmarks/
+*.log

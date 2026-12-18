@@ -1,0 +1,33 @@
+{
+  "family": "membus.scratchpads",
+  "wire_id": "membus.scratchpads/1",
+  "major": 1,
+  "minor": 0,
+  "source_contract": "Built source: src/lib.rs (Core::new, Core::execute, typed Request/Action and record types), src/resident.rs (Resident adapter), and src/main.rs (scratch CLI, including scratch contract); interface and operating limits in docs/CORE-USAGE.md.",
+  "scope": "exact-ID document, explicit session holder, scratch sharing alias, pin intent and explicit closure reconciliation",
+  "encoding": "UTF-8 JSON; opaque body_bytes is an array of octets; unknown fields refuse",
+  "record_envelope": ["protocol", "record_kind", "revision", "last_op_id", "payload_digest", "value"],
+  "record_kinds": {
+    "document": ["doc_id", "owner_claim", "body_bytes", "body_revision", "pins", "sealed"],
+    "holder": ["token", "owner_claim", "registration_ref", "closure_ref"],
+    "alias": ["token", "owner_scope", "bound_sessions", "closure_ref"],
+    "pin_intent": ["request", "completed"]
+  },
+  "token": ["id", "generation"],
+  "pin": ["holder", "closure_ref", "op_id", "payload_digest"],
+  "request": ["op_id", "caller", "action"],
+  "identity_bytes_max": 200,
+  "key_encoding": "record kind followed by slash-delimited decimal byte length, hyphen and lowercase UTF-8 hex per exact component",
+  "key_bytes_max": 1024,
+  "body_bytes_max": 65536,
+  "pins_max": 128,
+  "metadata_bytes_max": 262144,
+  "record_bytes_max": 1048576,
+  "payload_digest": "SHA-256 of canonical serde JSON Request bytes; fixed field order from Rust types",
+  "revision": "record revision increments per successful record CAS; expected revisions are committed KV versions",
+  "persistence": "flush CAS, expected absent=0; permanent closed holder/alias and sealed document identity",
+  "retention": "absence or unknown never closes existing holds; sealed document retains pins and their closure references",
+  "capacity": "explicit exclusive pilot allowance; separate growth and closure logical-byte budgets; not resident reservation assurance",
+  "capabilities_absent": ["event host", "reaper lease", "bounded index rebuild", "registry closure capture", "native folder effects", "schema-registry negotiation", "remote scratch handshake"],
+  "local_context": "caller must select this exact document digest before Core construction; no queued dependency digest is advertised"
+}

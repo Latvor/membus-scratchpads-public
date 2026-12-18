@@ -1,0 +1,1225 @@
+{
+  "schema_version": 1,
+  "repo_label": "membus-scratchpads",
+  "commit": "",
+  "git_available": true,
+  "git_window": 100,
+  "git_commits_scanned": 16,
+  "profile": {
+    "loaded_from": "semantic-profile.json",
+    "domain_vocabulary": [
+      "scratchpad",
+      "holder",
+      "closure_witness",
+      "pin",
+      "unpin",
+      "reconcile",
+      "alias",
+      "cas_blob",
+      "membus"
+    ],
+    "cohesive_data_globs": [],
+    "flat_dispatcher_globs": [],
+    "layers": [
+      {
+        "name": "cli",
+        "globs": [
+          "src/main.rs"
+        ]
+      },
+      {
+        "name": "core",
+        "globs": [
+          "src/lib.rs"
+        ]
+      },
+      {
+        "name": "resident",
+        "globs": [
+          "src/v2_resident.rs"
+        ]
+      }
+    ],
+    "allowed_edges": [
+      {
+        "from": "cli",
+        "to": "core"
+      },
+      {
+        "from": "cli",
+        "to": "resident"
+      },
+      {
+        "from": "core",
+        "to": "resident"
+      }
+    ],
+    "forbidden_bypasses": [
+      {
+        "from": "resident",
+        "to": "cli"
+      },
+      {
+        "from": "resident",
+        "to": "core"
+      },
+      {
+        "from": "core",
+        "to": "cli"
+      }
+    ],
+    "budgets": {
+      "max_hotspot_score": 265.0,
+      "max_prod_fn_loc": 450,
+      "max_blanket_suppressions": 0,
+      "max_scc_count": 0,
+      "max_bypass_count": 0,
+      "max_smeared_write_count": 0,
+      "max_phantom_coupling_count": 1
+    }
+  },
+  "summary": {
+    "total_files": 7,
+    "prod_files": 3,
+    "test_files": 4,
+    "eval_files": 0,
+    "total_loc": 5135,
+    "prod_loc": 2796,
+    "test_and_eval_loc": 2339,
+    "est_prod_tokens": 22812,
+    "median_prod_loc": 1048,
+    "p95_prod_loc": 1048,
+    "prod_files_over_1000_loc": 2,
+    "top_hotspot_score": 251.16,
+    "files_with_suppressions": 2,
+    "total_suppressions": 3,
+    "blanket_suppressions": 0,
+    "dampened_files": 0,
+    "scc_count": 0,
+    "bypass_count": 0,
+    "smeared_write_count": 0,
+    "phantom_coupling_count": 1
+  },
+  "topology": {
+    "sccs": [],
+    "bypasses": [],
+    "smeared_writes": [],
+    "top_nexus_nodes": [],
+    "phantom_couplings": [
+      {
+        "file_a": "src/lib.rs",
+        "file_b": "src/main.rs",
+        "co_changes": 3,
+        "combined_est_tokens": 13437
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "src/lib.rs",
+      "language": "rust",
+      "role": "production",
+      "classification": "standard",
+      "sha256": "6a6bbfa74363b077081b9f14347199a3847a70772c8b22dd992ae1e1e7d15f00",
+      "total_loc": 1374,
+      "prod_loc": 1048,
+      "inline_test_loc": 326,
+      "est_tokens": 8582,
+      "function_count": 37,
+      "max_fn_loc": 301,
+      "max_fn_name": "execute",
+      "max_nesting_depth": 4,
+      "max_param_count": 8,
+      "functions": [
+        {
+          "name": "fmt",
+          "start_line": 40,
+          "end_line": 42,
+          "loc": 3,
+          "param_count": 2,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "digest",
+          "start_line": 46,
+          "end_line": 48,
+          "loc": 3,
+          "param_count": 1,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "contract_digest",
+          "start_line": 49,
+          "end_line": 51,
+          "loc": 3,
+          "param_count": 0,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "json",
+          "start_line": 52,
+          "end_line": 54,
+          "loc": 3,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "identifier",
+          "start_line": 55,
+          "end_line": 63,
+          "loc": 9,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "hex",
+          "start_line": 64,
+          "end_line": 66,
+          "loc": 3,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "key",
+          "start_line": 67,
+          "end_line": 78,
+          "loc": 12,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "document_key",
+          "start_line": 79,
+          "end_line": 81,
+          "loc": 3,
+          "param_count": 1,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "intent_key",
+          "start_line": 82,
+          "end_line": 84,
+          "loc": 3,
+          "param_count": 1,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "new",
+          "start_line": 93,
+          "end_line": 98,
+          "loc": 6,
+          "param_count": 2,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "validate",
+          "start_line": 99,
+          "end_line": 102,
+          "loc": 4,
+          "param_count": 1,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "key",
+          "start_line": 103,
+          "end_line": 106,
+          "loc": 4,
+          "param_count": 2,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "validate",
+          "start_line": 115,
+          "end_line": 119,
+          "loc": 5,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "owned_pilot",
+          "start_line": 273,
+          "end_line": 279,
+          "loc": 7,
+          "param_count": 3,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "remaining",
+          "start_line": 280,
+          "end_line": 284,
+          "loc": 5,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "charge",
+          "start_line": 285,
+          "end_line": 306,
+          "loc": 22,
+          "param_count": 4,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "new",
+          "start_line": 313,
+          "end_line": 318,
+          "loc": 6,
+          "param_count": 3,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "load",
+          "start_line": 319,
+          "end_line": 335,
+          "loc": 17,
+          "param_count": 3,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "put",
+          "start_line": 336,
+          "end_line": 353,
+          "loc": 18,
+          "param_count": 8,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "encoded",
+          "start_line": 354,
+          "end_line": 391,
+          "loc": 38,
+          "param_count": 5,
+          "max_nesting_depth": 3,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "check_encoded_bounds",
+          "start_line": 392,
+          "end_line": 401,
+          "loc": 10,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "replay",
+          "start_line": 402,
+          "end_line": 410,
+          "loc": 9,
+          "param_count": 3,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "validate_document",
+          "start_line": 411,
+          "end_line": 421,
+          "loc": 11,
+          "param_count": 2,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "document",
+          "start_line": 422,
+          "end_line": 428,
+          "loc": 7,
+          "param_count": 2,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "holder",
+          "start_line": 429,
+          "end_line": 437,
+          "loc": 9,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "alias",
+          "start_line": 438,
+          "end_line": 446,
+          "loc": 9,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "intent",
+          "start_line": 447,
+          "end_line": 450,
+          "loc": 4,
+          "param_count": 2,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "state",
+          "start_line": 451,
+          "end_line": 463,
+          "loc": 13,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "require_open",
+          "start_line": 464,
+          "end_line": 470,
+          "loc": 7,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "outcome",
+          "start_line": 471,
+          "end_line": 477,
+          "loc": 7,
+          "param_count": 2,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "expect",
+          "start_line": 478,
+          "end_line": 484,
+          "loc": 7,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "execute",
+          "start_line": 485,
+          "end_line": 785,
+          "loc": 301,
+          "param_count": 2,
+          "max_nesting_depth": 3,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "alias_postcheck",
+          "start_line": 786,
+          "end_line": 796,
+          "loc": 11,
+          "param_count": 3,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "alias_has_open_member",
+          "start_line": 797,
+          "end_line": 808,
+          "loc": 12,
+          "param_count": 2,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "binding_postcheck",
+          "start_line": 809,
+          "end_line": 825,
+          "loc": 17,
+          "param_count": 3,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "pin",
+          "start_line": 826,
+          "end_line": 1010,
+          "loc": 185,
+          "param_count": 6,
+          "max_nesting_depth": 4,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "reconcile",
+          "start_line": 1011,
+          "end_line": 1046,
+          "loc": 36,
+          "param_count": 4,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        }
+      ],
+      "suppressions": {
+        "total": 1,
+        "blanket": 0,
+        "narrow": 1,
+        "justified_narrow": 0,
+        "directives": [
+          "#[allow(clippy::too_many_arguments)]"
+        ]
+      },
+      "internal_imports": [],
+      "import_paths": [],
+      "mod_decl_paths": [
+        "self/v2_resident"
+      ],
+      "reach_ins": [],
+      "write_targets": [],
+      "layer": "core",
+      "topology_role": "isolated",
+      "fan_in": 0,
+      "fan_out": 0,
+      "nexus_score": 0,
+      "transitive_dependents": 0,
+      "transitive_dependent_tokens": 0,
+      "churn_commits": 7,
+      "co_change_partners": 5,
+      "dampening_factor": 1.0,
+      "dampening_reason": null,
+      "raw_hotspot_score": 251.16,
+      "hotspot_score": 251.16,
+      "parse_fallback": false
+    },
+    {
+      "path": "src/main.rs",
+      "language": "rust",
+      "role": "production",
+      "classification": "standard",
+      "sha256": "a916ad69292676d6b7c42a1afcf947e8d92de741c878b1a965ff0da516e307a3",
+      "total_loc": 709,
+      "prod_loc": 551,
+      "inline_test_loc": 158,
+      "est_tokens": 4855,
+      "function_count": 13,
+      "max_fn_loc": 281,
+      "max_fn_name": "parse_cli",
+      "max_nesting_depth": 6,
+      "max_param_count": 2,
+      "functions": [
+        {
+          "name": "flag",
+          "start_line": 56,
+          "end_line": 65,
+          "loc": 10,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "number",
+          "start_line": 66,
+          "end_line": 70,
+          "loc": 5,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "values",
+          "start_line": 71,
+          "end_line": 78,
+          "loc": 8,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "token",
+          "start_line": 79,
+          "end_line": 84,
+          "loc": 6,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "holder",
+          "start_line": 85,
+          "end_line": 102,
+          "loc": 18,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "validate_local_pipe_name",
+          "start_line": 103,
+          "end_line": 118,
+          "loc": 16,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "parse_endpoint",
+          "start_line": 120,
+          "end_line": 144,
+          "loc": 25,
+          "param_count": 1,
+          "max_nesting_depth": 3,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "body",
+          "start_line": 145,
+          "end_line": 156,
+          "loc": 12,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "flag_arity",
+          "start_line": 158,
+          "end_line": 167,
+          "loc": 10,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "check_allowed_flags",
+          "start_line": 169,
+          "end_line": 177,
+          "loc": 9,
+          "param_count": 2,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "parse_cli",
+          "start_line": 179,
+          "end_line": 459,
+          "loc": 281,
+          "param_count": 1,
+          "max_nesting_depth": 6,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "run",
+          "start_line": 461,
+          "end_line": 535,
+          "loc": 75,
+          "param_count": 0,
+          "max_nesting_depth": 3,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "main",
+          "start_line": 537,
+          "end_line": 550,
+          "loc": 14,
+          "param_count": 0,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        }
+      ],
+      "suppressions": {
+        "total": 0,
+        "blanket": 0,
+        "narrow": 0,
+        "justified_narrow": 0,
+        "directives": []
+      },
+      "internal_imports": [],
+      "import_paths": [],
+      "mod_decl_paths": [],
+      "reach_ins": [],
+      "write_targets": [],
+      "layer": "cli",
+      "topology_role": "isolated",
+      "fan_in": 0,
+      "fan_out": 0,
+      "nexus_score": 0,
+      "transitive_dependents": 0,
+      "transitive_dependent_tokens": 0,
+      "churn_commits": 3,
+      "co_change_partners": 4,
+      "dampening_factor": 1.0,
+      "dampening_reason": null,
+      "raw_hotspot_score": 152.39,
+      "hotspot_score": 152.39,
+      "parse_fallback": false
+    },
+    {
+      "path": "src/v2_resident.rs",
+      "language": "rust",
+      "role": "production",
+      "classification": "standard",
+      "sha256": "0f93f5c839414825a8f6423d556e05b3ea2f838b90dde1bf909e80339dacd0a8",
+      "total_loc": 1197,
+      "prod_loc": 1197,
+      "inline_test_loc": 0,
+      "est_tokens": 9375,
+      "function_count": 30,
+      "max_fn_loc": 439,
+      "max_fn_name": "execute",
+      "max_nesting_depth": 4,
+      "max_param_count": 10,
+      "functions": [
+        {
+          "name": "holder_node_id",
+          "start_line": 101,
+          "end_line": 108,
+          "loc": 8,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "doc_node_id",
+          "start_line": 110,
+          "end_line": 113,
+          "loc": 4,
+          "param_count": 1,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "map_membus_err",
+          "start_line": 115,
+          "end_line": 126,
+          "loc": 12,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": true
+        },
+        {
+          "name": "parse_sha256_hex",
+          "start_line": 128,
+          "end_line": 140,
+          "loc": 13,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "from_hex_nibble",
+          "start_line": 142,
+          "end_line": 148,
+          "loc": 7,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "format_sha256_hex",
+          "start_line": 150,
+          "end_line": 157,
+          "loc": 8,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "validate_document_v2",
+          "start_line": 159,
+          "end_line": 177,
+          "loc": 19,
+          "param_count": 2,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "build_doc_edges",
+          "start_line": 179,
+          "end_line": 200,
+          "loc": 22,
+          "param_count": 1,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "build_alias_edges",
+          "start_line": 202,
+          "end_line": 222,
+          "loc": 21,
+          "param_count": 1,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "new",
+          "start_line": 236,
+          "end_line": 246,
+          "loc": 11,
+          "param_count": 3,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "with_default_namespace",
+          "start_line": 248,
+          "end_line": 251,
+          "loc": 4,
+          "param_count": 2,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "client",
+          "start_line": 253,
+          "end_line": 255,
+          "loc": 3,
+          "param_count": 1,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "namespace",
+          "start_line": 257,
+          "end_line": 259,
+          "loc": 3,
+          "param_count": 1,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "load",
+          "start_line": 261,
+          "end_line": 286,
+          "loc": 26,
+          "param_count": 3,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "document",
+          "start_line": 288,
+          "end_line": 296,
+          "loc": 9,
+          "param_count": 2,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "get_document_with_body",
+          "start_line": 298,
+          "end_line": 332,
+          "loc": 35,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "holder",
+          "start_line": 334,
+          "end_line": 344,
+          "loc": 11,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "alias",
+          "start_line": 346,
+          "end_line": 356,
+          "loc": 11,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "list_held_by_holder",
+          "start_line": 358,
+          "end_line": 402,
+          "loc": 45,
+          "param_count": 4,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "list_aliases_for_session",
+          "start_line": 404,
+          "end_line": 448,
+          "loc": 45,
+          "param_count": 4,
+          "max_nesting_depth": 2,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "outcome",
+          "start_line": 450,
+          "end_line": 456,
+          "loc": 7,
+          "param_count": 2,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "expect",
+          "start_line": 458,
+          "end_line": 464,
+          "loc": 7,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "replay",
+          "start_line": 466,
+          "end_line": 474,
+          "loc": 9,
+          "param_count": 3,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "encode_record",
+          "start_line": 476,
+          "end_line": 498,
+          "loc": 23,
+          "param_count": 4,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "holder_state",
+          "start_line": 500,
+          "end_line": 512,
+          "loc": 13,
+          "param_count": 2,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "open_holder_guards",
+          "start_line": 514,
+          "end_line": 572,
+          "loc": 59,
+          "param_count": 2,
+          "max_nesting_depth": 4,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "commit_encoded_bytes",
+          "start_line": 574,
+          "end_line": 610,
+          "loc": 37,
+          "param_count": 6,
+          "max_nesting_depth": 0,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "commit_single",
+          "start_line": 612,
+          "end_line": 636,
+          "loc": 25,
+          "param_count": 10,
+          "max_nesting_depth": 1,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "execute",
+          "start_line": 638,
+          "end_line": 1076,
+          "loc": 439,
+          "param_count": 2,
+          "max_nesting_depth": 4,
+          "is_flat_dispatcher": false
+        },
+        {
+          "name": "create_or_pin",
+          "start_line": 1078,
+          "end_line": 1196,
+          "loc": 119,
+          "param_count": 6,
+          "max_nesting_depth": 3,
+          "is_flat_dispatcher": false
+        }
+      ],
+      "suppressions": {
+        "total": 2,
+        "blanket": 0,
+        "narrow": 2,
+        "justified_narrow": 0,
+        "directives": [
+          "#[allow(clippy::too_many_arguments)]",
+          "#[allow(clippy::too_many_arguments)]"
+        ]
+      },
+      "internal_imports": [
+        "Action",
+        "Alias",
+        "Capacity",
+        "Error",
+        "Holder",
+        "MAX_METADATA",
+        "MAX_PINS",
+        "MAX_RECORD",
+        "Outcome",
+        "Pin",
+        "Record",
+        "Request",
+        "Result",
+        "SessionHolder",
+        "Snapshot",
+        "Token",
+        "digest",
+        "document_key",
+        "identifier",
+        "json"
+      ],
+      "import_paths": [
+        "crate/Action",
+        "crate/Alias",
+        "crate/Capacity",
+        "crate/Error",
+        "crate/Holder",
+        "crate/MAX_METADATA",
+        "crate/MAX_PINS",
+        "crate/MAX_RECORD",
+        "crate/Outcome",
+        "crate/Pin",
+        "crate/Record",
+        "crate/Request",
+        "crate/Result",
+        "crate/SessionHolder",
+        "crate/Snapshot",
+        "crate/Token",
+        "crate/digest",
+        "crate/document_key",
+        "crate/identifier",
+        "crate/json"
+      ],
+      "mod_decl_paths": [],
+      "reach_ins": [],
+      "write_targets": [],
+      "layer": "resident",
+      "topology_role": "isolated",
+      "fan_in": 0,
+      "fan_out": 0,
+      "nexus_score": 0,
+      "transitive_dependents": 0,
+      "transitive_dependent_tokens": 0,
+      "churn_commits": 1,
+      "co_change_partners": 3,
+      "dampening_factor": 1.0,
+      "dampening_reason": null,
+      "raw_hotspot_score": 166.11,
+      "hotspot_score": 166.11,
+      "parse_fallback": false
+    },
+    {
+      "path": "tests/common/mod.rs",
+      "language": "rust",
+      "role": "test",
+      "classification": "test_or_eval",
+      "sha256": "4f3dc98561ae9674a6f0866d2c6a2795ba38b81749bd3cc464294880e7b797ec",
+      "total_loc": 27,
+      "prod_loc": 0,
+      "inline_test_loc": 0,
+      "est_tokens": 320,
+      "function_count": 0,
+      "max_fn_loc": 0,
+      "max_fn_name": null,
+      "max_nesting_depth": 0,
+      "max_param_count": 0,
+      "functions": [],
+      "suppressions": {
+        "total": 0,
+        "blanket": 0,
+        "narrow": 0,
+        "justified_narrow": 0,
+        "directives": []
+      },
+      "internal_imports": [],
+      "import_paths": [],
+      "mod_decl_paths": [],
+      "reach_ins": [],
+      "write_targets": [],
+      "layer": null,
+      "topology_role": "test_or_eval",
+      "fan_in": 0,
+      "fan_out": 0,
+      "nexus_score": 0,
+      "transitive_dependents": 0,
+      "transitive_dependent_tokens": 0,
+      "churn_commits": 1,
+      "co_change_partners": 2,
+      "dampening_factor": 0.0,
+      "dampening_reason": "test/eval file scored separately from production",
+      "raw_hotspot_score": 0.0,
+      "hotspot_score": 0.0,
+      "parse_fallback": false
+    },
+    {
+      "path": "tests/core.rs",
+      "language": "rust",
+      "role": "test",
+      "classification": "test_or_eval",
+      "sha256": "2be56fbb0394c64cc72304806a0dd6ed7780584a9b9eae58d80b18bf405ff585",
+      "total_loc": 906,
+      "prod_loc": 0,
+      "inline_test_loc": 0,
+      "est_tokens": 11830,
+      "function_count": 0,
+      "max_fn_loc": 0,
+      "max_fn_name": null,
+      "max_nesting_depth": 0,
+      "max_param_count": 0,
+      "functions": [],
+      "suppressions": {
+        "total": 0,
+        "blanket": 0,
+        "narrow": 0,
+        "justified_narrow": 0,
+        "directives": []
+      },
+      "internal_imports": [],
+      "import_paths": [],
+      "mod_decl_paths": [],
+      "reach_ins": [],
+      "write_targets": [],
+      "layer": null,
+      "topology_role": "test_or_eval",
+      "fan_in": 0,
+      "fan_out": 0,
+      "nexus_score": 0,
+      "transitive_dependents": 0,
+      "transitive_dependent_tokens": 0,
+      "churn_commits": 5,
+      "co_change_partners": 4,
+      "dampening_factor": 0.0,
+      "dampening_reason": "test/eval file scored separately from production",
+      "raw_hotspot_score": 0.0,
+      "hotspot_score": 0.0,
+      "parse_fallback": false
+    },
+    {
+      "path": "tests/core_contract_source.rs",
+      "language": "rust",
+      "role": "test",
+      "classification": "test_or_eval",
+      "sha256": "668fb4b9f96f7a38ea1966c4c784880820790d3de01a70ce48b7ee4fb3de70ab",
+      "total_loc": 22,
+      "prod_loc": 0,
+      "inline_test_loc": 0,
+      "est_tokens": 170,
+      "function_count": 0,
+      "max_fn_loc": 0,
+      "max_fn_name": null,
+      "max_nesting_depth": 0,
+      "max_param_count": 0,
+      "functions": [],
+      "suppressions": {
+        "total": 0,
+        "blanket": 0,
+        "narrow": 0,
+        "justified_narrow": 0,
+        "directives": []
+      },
+      "internal_imports": [],
+      "import_paths": [],
+      "mod_decl_paths": [],
+      "reach_ins": [],
+      "write_targets": [],
+      "layer": null,
+      "topology_role": "test_or_eval",
+      "fan_in": 0,
+      "fan_out": 0,
+      "nexus_score": 0,
+      "transitive_dependents": 0,
+      "transitive_dependent_tokens": 0,
+      "churn_commits": 1,
+      "co_change_partners": 1,
+      "dampening_factor": 0.0,
+      "dampening_reason": "test/eval file scored separately from production",
+      "raw_hotspot_score": 0.0,
+      "hotspot_score": 0.0,
+      "parse_fallback": false
+    },
+    {
+      "path": "tests/resident.rs",
+      "language": "rust",
+      "role": "test",
+      "classification": "test_or_eval",
+      "sha256": "9a0b16472d0eb57e7469094cfbf81ae040ebd4d366f9065ce0ec453eab3afa72",
+      "total_loc": 900,
+      "prod_loc": 0,
+      "inline_test_loc": 0,
+      "est_tokens": 6610,
+      "function_count": 0,
+      "max_fn_loc": 0,
+      "max_fn_name": null,
+      "max_nesting_depth": 0,
+      "max_param_count": 0,
+      "functions": [],
+      "suppressions": {
+        "total": 0,
+        "blanket": 0,
+        "narrow": 0,
+        "justified_narrow": 0,
+        "directives": []
+      },
+      "internal_imports": [],
+      "import_paths": [],
+      "mod_decl_paths": [],
+      "reach_ins": [],
+      "write_targets": [],
+      "layer": null,
+      "topology_role": "test_or_eval",
+      "fan_in": 0,
+      "fan_out": 0,
+      "nexus_score": 0,
+      "transitive_dependents": 0,
+      "transitive_dependent_tokens": 0,
+      "churn_commits": 6,
+      "co_change_partners": 5,
+      "dampening_factor": 0.0,
+      "dampening_reason": "test/eval file scored separately from production",
+      "raw_hotspot_score": 0.0,
+      "hotspot_score": 0.0,
+      "parse_fallback": false
+    }
+  ],
+  "co_change_pairs": [
+    {
+      "file_a": "src/lib.rs",
+      "file_b": "tests/core.rs",
+      "co_changes": 4
+    },
+    {
+      "file_a": "src/lib.rs",
+      "file_b": "tests/resident.rs",
+      "co_changes": 4
+    },
+    {
+      "file_a": "tests/core.rs",
+      "file_b": "tests/resident.rs",
+      "co_changes": 4
+    },
+    {
+      "file_a": "src/lib.rs",
+      "file_b": "src/main.rs",
+      "co_changes": 3
+    },
+    {
+      "file_a": "src/main.rs",
+      "file_b": "tests/core.rs",
+      "co_changes": 2
+    },
+    {
+      "file_a": "src/main.rs",
+      "file_b": "tests/resident.rs",
+      "co_changes": 2
+    }
+  ],
+  "skipped_files": []
+}
